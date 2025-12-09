@@ -15,6 +15,11 @@ import Register from "@/pages/auth/Register";
 import Overview from "@/pages/dashboard/Overview";
 import Transactions from "@/pages/dashboard/Transactions";
 import Transfer from "@/pages/dashboard/Transfer";
+import Cards from "@/pages/dashboard/Cards";
+import Investments from "@/pages/dashboard/Investments";
+import Profile from "@/pages/dashboard/Profile";
+import Settings from "@/pages/dashboard/Settings";
+import Security from "@/pages/dashboard/Security";
 import AdminDashboard from "@/pages/admin/AdminDashboard";
 
 function Router() {
@@ -45,24 +50,37 @@ function Router() {
             <Transfer />
         </DashboardLayout>
       </Route>
+      <Route path="/dashboard/cards">
+        <DashboardLayout>
+            <Cards />
+        </DashboardLayout>
+      </Route>
+      <Route path="/dashboard/investments">
+        <DashboardLayout>
+            <Investments />
+        </DashboardLayout>
+      </Route>
+      <Route path="/dashboard/profile">
+        <DashboardLayout>
+            <Profile />
+        </DashboardLayout>
+      </Route>
+      <Route path="/dashboard/settings">
+        <DashboardLayout>
+            <Settings />
+        </DashboardLayout>
+      </Route>
+      <Route path="/dashboard/security">
+        <DashboardLayout>
+            <Security />
+        </DashboardLayout>
+      </Route>
 
       {/* Admin Route */}
       <Route path="/admin">
         <DashboardLayout>
             <AdminDashboard />
         </DashboardLayout>
-      </Route>
-
-      {/* Catch-all for dashboard sub-routes not yet implemented */}
-      <Route path="/dashboard/:any*">
-         <DashboardLayout>
-            <div className="flex items-center justify-center h-[50vh]">
-                <div className="text-center">
-                    <h2 className="text-2xl font-bold text-muted-foreground">Coming Soon</h2>
-                    <p className="text-muted-foreground mt-2">This feature is under development.</p>
-                </div>
-            </div>
-         </DashboardLayout>
       </Route>
 
       <Route component={NotFound} />
