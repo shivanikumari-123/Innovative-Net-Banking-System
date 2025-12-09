@@ -1,10 +1,14 @@
 import React, { createContext, useContext, useState, ReactNode } from "react";
-import { Account, Transaction, initialAccounts, initialTransactions } from "./mock-data";
+import { Account, Transaction, User, initialAccounts, initialTransactions, users } from "./mock-data";
 import { toast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 
 interface BankContextType {
+  user: User | null;
   accounts: Account[];
   transactions: Transaction[];
+  login: (email: string) => void;
+  logout: () => void;
   formatAmount: (amount: number) => string;
   transferMoney: (fromAccountId: string, toAccountNumber: string, amount: number, description: string) => void;
 }
@@ -12,8 +16,41 @@ interface BankContextType {
 const BankContext = createContext<BankContextType | undefined>(undefined);
 
 export function BankProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(users[0]); // Default logged in for dev
   const [accounts, setAccounts] = useState<Account[]>(initialAccounts);
   const [transactions, setTransactions] = useState<Transaction[]>(initialTransactions);
+  const [, setLocation] = useLocation();
+
+  // Filter data for current user
+  const userAccounts = accounts.filter(acc => acc.userId === user?.id);
+  const userTransactions = transactions.filter(tx => tx.userId === user?.id);
+
+  const login = (email: string) => {
+    const foundUser = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+    if (foundUser) {
+      setUser(foundUser);
+      toast({
+        title: "Welcome back!",
+        description: `Logged in as ${foundUser.name}`,
+      });
+      setLocation("/dashboard");
+    } else {
+      toast({
+        title: "Login Failed",
+        description: "Invalid credentials. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const logout = () => {
+    setUser(null);
+    setLocation("/login");
+    toast({
+      title: "Logged out",
+      description: "You have been securely logged out.",
+    });
+  };
 
   const formatAmount = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {
@@ -40,6 +77,7 @@ export function BankProvider({ children }: { children: ReactNode }) {
 
       const newTransaction: Transaction = {
         id: `tx_${Date.now()}`,
+        userId: user?.id || "u1",
         type: "debit",
         amount: amount,
         date: new Date().toISOString(),
@@ -59,7 +97,15 @@ export function BankProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <BankContext.Provider value={{ accounts, transactions, formatAmount, transferMoney }}>
+    <BankContext.Provider value={{ 
+      user, 
+      accounts: userAccounts, 
+      transactions: userTransactions, 
+      login, 
+      logout,
+      formatAmount, 
+      transferMoney 
+    }}>
       {children}
     </BankContext.Provider>
   );

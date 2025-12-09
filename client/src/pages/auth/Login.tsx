@@ -2,12 +2,14 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Link, useLocation } from "wouter";
+import { Link } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import logo from "@assets/generated_images/minimalist_abstract_banking_logo_icon.png";
+import { useBank } from "@/lib/bank-context";
+import { users } from "@/lib/mock-data";
 
 const loginSchema = z.object({
   email: z.string().email("Invalid email address"),
@@ -15,7 +17,8 @@ const loginSchema = z.object({
 });
 
 export default function Login() {
-  const [, setLocation] = useLocation();
+  const { login } = useBank();
+  
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -25,10 +28,13 @@ export default function Login() {
   });
 
   function onSubmit(values: z.infer<typeof loginSchema>) {
-    // Mock login
-    console.log(values);
-    setLocation("/dashboard");
+    login(values.email);
   }
+
+  const fillCredentials = (email: string) => {
+    form.setValue("email", email);
+    form.setValue("password", "password123");
+  };
 
   return (
     <div className="min-h-screen grid lg:grid-cols-2">
@@ -93,13 +99,26 @@ export default function Login() {
                 <Button type="submit" className="w-full" size="lg">Sign In</Button>
               </form>
             </Form>
+
+            <div className="mt-6">
+                <p className="text-xs text-muted-foreground mb-2 text-center uppercase tracking-wider">Demo Credentials (Click to fill)</p>
+                <div className="space-y-2">
+                    {users.map(user => (
+                        <div 
+                            key={user.id}
+                            onClick={() => fillCredentials(user.email)}
+                            className="p-2 border rounded-md text-xs cursor-pointer hover:bg-muted transition-colors flex justify-between items-center"
+                        >
+                            <span className="font-medium">{user.name}</span>
+                            <span className="text-muted-foreground">{user.email}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4 text-center text-sm">
             <Link href="/register" className="text-primary hover:underline">
               Don't have an account? Sign up
-            </Link>
-            <Link href="#" className="text-muted-foreground hover:text-foreground">
-              Forgot your password?
             </Link>
           </CardFooter>
         </Card>
