@@ -1,0 +1,97 @@
+Build a full-stack Net Banking System using the MERN stack (MongoDB, Express.js, React.js, Node.js).
+
+The system should include secure authentication, role-based access, transaction management, and user-friendly banking interfaces.
+
+Backend Requirements (Node.js + Express.js + MongoDB):
+
+Implement JWT-based authentication (signup, login, logout).
+
+Passwords must be hashed using bcrypt.
+
+Users have fields:
+
+userId, fullName, email, mobile, password, accountNumber, accountType, balance, createdAt.
+
+Bank account features:
+
+Check balance
+
+Deposit money
+
+Withdraw money
+
+Transfer money (with validation for insufficient funds)
+
+Download mini-statement
+
+Store all transactions in a transactions collection with fields:
+
+transactionId, senderAccount, receiverAccount, type, amount, status, date
+
+Create admin routes for:
+
+Viewing all users
+
+Viewing all transactions
+
+Blocking/unblocking accounts
+
+Implement middleware for:
+
+Authentication
+
+Role-based access (user/admin)
+
+Error handling
+
+Use Mongoose for schema modeling.
+
+Frontend Requirements (React.js):
+
+Create clean UI using Material UI or Tailwind CSS.
+
+Pages required:
+
+Login, Register
+
+Dashboard (balance, recent transactions)
+
+Deposit page
+
+Withdraw page
+
+Transfer page
+
+Mini-statement page
+
+Profile page
+
+Admin dashboard (user management, transaction logs)
+
+Use React Router for navigation.
+
+Use Axios to communicate with backend API.
+
+Implement protected routes for authenticated users.
+
+Additional Features:
+
+Generate unique 10-digit account numbers automatically.
+
+Show transaction status notifications.
+
+Use Redux or Context API for global state (user session, balance, etc.).
+
+Ensure responsive design for mobile & desktop.
+
+Output Expected:
+
+Backend folder structure + example code for routes, models, controllers, middleware.
+
+Frontend folder structure + key components, pages, and API integration examples.
+
+Sample .env configuration.
+
+Instructions to run backend and frontend (npm install, npm start).
+
+Optional: Dockerfile for both client and server.
