@@ -1,4 +1,4 @@
-import { accounts } from "@/lib/mock-data";
+import { useBank } from "@/lib/bank-context";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,8 +8,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { toast } from "@/hooks/use-toast";
-import { ArrowRight, Wallet } from "lucide-react";
+import { ArrowRight, Wallet, ShieldCheck } from "lucide-react";
+import { useState } from "react";
 
 const transferSchema = z.object({
   fromAccount: z.string(),
@@ -19,10 +19,13 @@ const transferSchema = z.object({
 });
 
 export default function Transfer() {
+  const { accounts, transferMoney, formatAmount } = useBank();
+  const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm<z.infer<typeof transferSchema>>({
     resolver: zodResolver(transferSchema),
     defaultValues: {
-      fromAccount: accounts[0].id,
+      fromAccount: accounts[0]?.id,
       toAccount: "",
       amount: "",
       description: "",
@@ -30,28 +33,41 @@ export default function Transfer() {
   });
 
   function onSubmit(values: z.infer<typeof transferSchema>) {
-    console.log(values);
-    toast({
-      title: "Transfer Initiated",
-      description: `Successfully sent $${values.amount} to ${values.toAccount}`,
-    });
-    form.reset();
+    setIsLoading(true);
+    try {
+      transferMoney(
+        values.fromAccount,
+        values.toAccount,
+        Number(values.amount),
+        values.description || ""
+      );
+      form.reset({
+        fromAccount: values.fromAccount,
+        toAccount: "",
+        amount: "",
+        description: "",
+      });
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Transfer Money</h1>
-        <p className="text-muted-foreground">Send money securely to other bank accounts.</p>
+        <h1 className="text-3xl font-bold tracking-tight">Transfer Funds</h1>
+        <p className="text-muted-foreground">Send money securely to other FINOVA Bank accounts.</p>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
-        {/* Quick Actions / Beneficiaries could go here */}
+        {/* Transfer Form */}
         <div className="md:col-span-2">
-            <Card>
+            <Card className="border-t-4 border-t-primary">
             <CardHeader>
                 <CardTitle>Transfer Details</CardTitle>
-                <CardDescription>Enter the recipient details and amount.</CardDescription>
+                <CardDescription>Enter the recipient details and amount (INR).</CardDescription>
             </CardHeader>
             <CardContent>
                 <Form {...form}>
@@ -74,7 +90,7 @@ export default function Transfer() {
                                 <div className="flex items-center justify-between w-full gap-2">
                                     <span className="font-medium">{acc.type}</span>
                                     <span className="text-muted-foreground font-mono">({acc.accountNumber.slice(-4)})</span>
-                                    <span className="ml-auto font-bold">${acc.balance.toLocaleString()}</span>
+                                    <span className="ml-auto font-bold text-primary">{formatAmount(acc.balance)}</span>
                                 </div>
                                 </SelectItem>
                             ))}
@@ -104,7 +120,7 @@ export default function Transfer() {
                         name="amount"
                         render={({ field }) => (
                             <FormItem>
-                            <FormLabel>Amount ($)</FormLabel>
+                            <FormLabel>Amount (₹)</FormLabel>
                             <FormControl>
                                 <Input type="number" placeholder="0.00" {...field} />
                             </FormControl>
@@ -128,8 +144,8 @@ export default function Transfer() {
                     )}
                     />
 
-                    <Button type="submit" className="w-full" size="lg">
-                    Send Money <ArrowRight className="ml-2 h-4 w-4" />
+                    <Button type="submit" className="w-full bg-primary text-primary-foreground hover:bg-primary/90" size="lg" disabled={isLoading}>
+                    {isLoading ? "Processing..." : "Send Money"} <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                 </form>
                 </Form>
@@ -138,13 +154,13 @@ export default function Transfer() {
         </div>
 
         <div className="md:col-span-1 space-y-4">
-            <Card className="bg-primary text-primary-foreground border-none">
+            <Card className="bg-primary text-primary-foreground border-none shadow-lg">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Wallet className="h-5 w-5"/> SafeTransfer</CardTitle>
+                    <CardTitle className="flex items-center gap-2 text-accent"><ShieldCheck className="h-5 w-5"/> Secure Transfer</CardTitle>
                 </CardHeader>
                 <CardContent>
-                    <p className="text-primary-foreground/90 text-sm">
-                        Your transfers are protected by 256-bit encryption. Transfers to other SafeNet accounts are instant.
+                    <p className="text-primary-foreground/80 text-sm">
+                        Your transfers are protected by 256-bit encryption. Transfers to other FINOVA accounts are instant.
                     </p>
                 </CardContent>
             </Card>
@@ -157,13 +173,13 @@ export default function Transfer() {
                     <div className="space-y-2">
                         <div className="flex justify-between text-sm">
                             <span>Used</span>
-                            <span className="font-bold">$1,200</span>
+                            <span className="font-bold text-primary">₹25,000</span>
                         </div>
                         <div className="h-2 bg-muted rounded-full overflow-hidden">
-                            <div className="h-full bg-primary w-[24%]" />
+                            <div className="h-full bg-accent w-[24%]" />
                         </div>
                         <div className="flex justify-between text-xs text-muted-foreground">
-                            <span>Limit: $5,000</span>
+                            <span>Limit: ₹1,00,000</span>
                         </div>
                     </div>
                 </CardContent>

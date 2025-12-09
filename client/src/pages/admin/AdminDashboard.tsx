@@ -1,4 +1,4 @@
-import { accounts, transactions, currentUser } from "@/lib/mock-data";
+import { useBank } from "@/lib/bank-context";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
@@ -15,12 +15,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const users = [
-    { id: "u1", name: "Alex Morgan", email: "alex.morgan@safenet.com", status: "active", role: "user" },
-    { id: "u2", name: "Sarah Connor", email: "sarah.c@skynet.com", status: "blocked", role: "user" },
-    { id: "u3", name: "John Doe", email: "j.doe@example.com", status: "active", role: "user" },
+    { id: "u1", name: "Aditya Sharma", email: "aditya.sharma@finova.com", status: "active", role: "user" },
+    { id: "u2", name: "Priya Patel", email: "priya.p@finova.com", status: "blocked", role: "user" },
+    { id: "u3", name: "Rahul Verma", email: "rahul.v@finova.com", status: "active", role: "user" },
 ];
 
 export default function AdminDashboard() {
+  const { transactions, formatAmount } = useBank();
+
   return (
     <div className="space-y-6">
       <div>
@@ -116,9 +118,9 @@ export default function AdminDashboard() {
                             {transactions.map((tx) => (
                                 <TableRow key={tx.id}>
                                     <TableCell className="font-mono text-xs">{tx.id}</TableCell>
-                                    <TableCell>Alex Morgan</TableCell> {/* Mocking user association */}
+                                    <TableCell>Aditya Sharma</TableCell> {/* Mocking user association */}
                                     <TableCell className="capitalize">{tx.type}</TableCell>
-                                    <TableCell>${tx.amount.toFixed(2)}</TableCell>
+                                    <TableCell>{formatAmount(tx.amount)}</TableCell>
                                     <TableCell>
                                         <Badge variant="outline">{tx.status}</Badge>
                                     </TableCell>

@@ -24,7 +24,7 @@ import {
   User,
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import logo from "@assets/generated_images/minimalist_abstract_banking_logo_icon.png";
+import logo from "@assets/generated_images/premium_gold_and_blue_banking_logo.png";
 
 const navItems = [
   { icon: LayoutDashboard, label: "Overview", href: "/dashboard" },
@@ -48,11 +48,11 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r border-sidebar-border bg-sidebar text-sidebar-foreground">
       <SidebarHeader className="h-16 flex items-center justify-center border-b border-sidebar-border/50">
         <div className="flex items-center gap-2 px-2 w-full">
-          <div className="h-8 w-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
-            <img src={logo} alt="SafeNet" className="h-6 w-6 object-contain" />
+          <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+            <img src={logo} alt="FINOVA" className="h-8 w-8 object-contain" />
           </div>
-          <span className="font-mono font-bold text-lg tracking-tight truncate group-data-[collapsible=icon]:hidden">
-            SafeNet
+          <span className="font-serif font-bold text-xl tracking-tight truncate group-data-[collapsible=icon]:hidden text-primary">
+            FINOVA
           </span>
         </div>
       </SidebarHeader>

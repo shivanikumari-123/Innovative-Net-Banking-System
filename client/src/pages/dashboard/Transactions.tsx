@@ -1,4 +1,4 @@
-import { transactions } from "@/lib/mock-data";
+import { useBank } from "@/lib/bank-context";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowDownLeft, ArrowUpRight, Search, Filter } from "lucide-react";
 
 export default function Transactions() {
+  const { transactions, formatAmount } = useBank();
+
   return (
     <div className="space-y-6">
       <div>
@@ -86,7 +88,7 @@ export default function Transactions() {
                   <TableCell className={`text-right font-mono font-medium ${
                     tx.type === 'credit' ? 'text-emerald-600' : ''
                   }`}>
-                    {tx.type === 'credit' ? '+' : '-'}${tx.amount.toFixed(2)}
+                    {tx.type === 'credit' ? '+' : '-'}{formatAmount(tx.amount)}
                   </TableCell>
                 </TableRow>
               ))}

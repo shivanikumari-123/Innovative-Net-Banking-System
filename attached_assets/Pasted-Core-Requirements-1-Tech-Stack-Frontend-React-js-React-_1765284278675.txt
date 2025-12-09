@@ -1,0 +1,149 @@
+Core Requirements
+1. Tech Stack
+
+Frontend: React.js, React Router, Context API/Redux, Axios
+
+Backend: Node.js, Express.js
+
+Database: MongoDB & Mongoose
+
+Security: JWT Authentication, bcrypt password hashing, validation, XSS protection
+
+Others:
+
+RESTful APIs
+
+State management
+
+Protected routes
+
+Role-based access (Admin / User)
+
+🧑‍💼 User Roles
+A) Customer (User)
+B) Administrator (Bank Admin)
+🔐 Authentication & Security Features
+
+JWT-based login & registration
+
+Password hashing with bcrypt
+
+OTP simulation for login & transactions
+
+Session timeout
+
+Input validation on both frontend & backend
+
+Prevent duplicate accounts using unique email/mobile
+
+Secure API routes with middleware
+
+💳 Customer Features
+1. User Dashboard
+
+Display account number, account balance
+
+Recent transactions list
+
+Personalized welcome screen
+
+2. Fund Transfer Module
+
+Transfer money to:
+
+Own accounts
+
+Other FINOVA Bank accounts
+
+Transfer verification using OTP
+
+Failed transaction handling
+
+Store all transfers in database
+
+3. Account Management
+
+View profile
+
+Update basic info
+
+Change password
+
+4. Transactions
+
+Full transaction history
+
+Filters: date, credit/debit, amount
+
+Download mini statement as PDF
+
+🪪 Admin Features (FINOVA Bank Staff)
+Admin Dashboard
+
+View total users, accounts, transactions volume
+
+Approve or reject new accounts
+
+Freeze or unfreeze accounts
+
+Manage user roles
+
+View all transactions in the system
+
+🧱 Backend Requirements (Node.js + Express.js)
+
+REST API architecture
+
+Routes:
+
+/auth/* – authentication
+
+/user/* – user actions
+
+/admin/* – admin actions
+
+/transactions/* – transactions
+
+Middleware:
+
+Authentication middleware
+
+Role validation middleware
+
+Error handling middleware
+
+MongoDB Schemas:
+
+User Schema
+
+Account Schema
+
+Transaction Schema (credit/debit)
+
+Admin Schema
+
+🎨 Frontend Requirements (React.js)
+
+Clean and modern banking UI (FINOVA theme: blue + gold)
+
+Organized folder structure:
+
+/components
+
+/pages
+
+/context or /redux
+
+/services/api.js
+
+Protected routes for user & admin
+
+Smooth animations (Framer Motion optional)
+
+Responsive for all devices
+
+🏦 Branding Requirements
+Bank Name: FINOVA Bank (Future Innovations Banking)
+Brand Tone: safe, modern, premium
+Logo Theme: blue + gold
+UI Style: sleek, minimal, fintech-grade

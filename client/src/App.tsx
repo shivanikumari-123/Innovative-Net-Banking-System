@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import DashboardLayout from "@/components/layout/DashboardLayout";
+import { BankProvider } from "@/lib/bank-context";
 
 // Auth Pages
 import Login from "@/pages/auth/Login";
@@ -73,8 +74,10 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <BankProvider>
+            <Toaster />
+            <Router />
+        </BankProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );

@@ -10,7 +10,7 @@ export interface User {
 export interface Account {
   id: string;
   accountNumber: string;
-  type: "Savings" | "Current" | "Investment";
+  type: "Savings" | "Current" | "FD" | "Investment";
   balance: number;
   currency: string;
   change: number; // Percentage change
@@ -30,62 +30,62 @@ export interface Transaction {
 
 export const currentUser: User = {
   id: "u1",
-  name: "Alex Morgan",
-  email: "alex.morgan@safenet.com",
-  avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
+  name: "Aditya Sharma",
+  email: "aditya.sharma@finova.com",
+  avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80",
 };
 
-export const accounts: Account[] = [
+export const initialAccounts: Account[] = [
   {
     id: "acc_1",
-    accountNumber: "**** **** **** 4589",
+    accountNumber: "9876 5432 1098",
     type: "Savings",
-    balance: 24500.50,
-    currency: "USD",
+    balance: 145000.00,
+    currency: "INR",
     change: 12.5,
   },
   {
     id: "acc_2",
-    accountNumber: "**** **** **** 9012",
+    accountNumber: "1234 5678 9012",
     type: "Current",
-    balance: 1250.00,
-    currency: "USD",
+    balance: 25000.00,
+    currency: "INR",
     change: -2.1,
   },
   {
     id: "acc_3",
-    accountNumber: "**** **** **** 3341",
-    type: "Investment",
-    balance: 85000.00,
-    currency: "USD",
-    change: 5.4,
+    accountNumber: "FD-88997766",
+    type: "FD",
+    balance: 500000.00,
+    currency: "INR",
+    change: 6.5,
   }
 ];
 
-export const transactions: Transaction[] = [
+export const initialTransactions: Transaction[] = [
   {
     id: "tx_1",
     type: "debit",
-    amount: 120.50,
+    amount: 850.00,
     date: new Date().toISOString(),
-    description: "Amazon Marketplace",
+    description: "Zomato Food Delivery",
     status: "completed",
-    category: "shopping",
+    category: "food",
   },
   {
     id: "tx_2",
     type: "credit",
-    amount: 4500.00,
+    amount: 85000.00,
     date: subDays(new Date(), 1).toISOString(),
-    description: "Salary Deposit",
+    description: "Salary Deposit - TCS",
     status: "completed",
-    sender: "Tech Corp Inc.",
+    sender: "TCS Ltd.",
     category: "income",
   },
   {
     id: "tx_3",
     type: "debit",
-    amount: 45.00,
+    amount: 450.00,
     date: subDays(new Date(), 2).toISOString(),
     description: "Uber Ride",
     status: "completed",
@@ -94,7 +94,7 @@ export const transactions: Transaction[] = [
   {
     id: "tx_4",
     type: "debit",
-    amount: 89.99,
+    amount: 699.00,
     date: subDays(new Date(), 3).toISOString(),
     description: "Netflix Subscription",
     status: "pending",
@@ -103,20 +103,20 @@ export const transactions: Transaction[] = [
   {
     id: "tx_5",
     type: "debit",
-    amount: 250.00,
+    amount: 2500.00,
     date: subDays(new Date(), 4).toISOString(),
-    description: "Whole Foods Market",
+    description: "Reliance Smart",
     status: "completed",
-    category: "food",
+    category: "shopping",
   },
   {
     id: "tx_6",
     type: "debit",
-    amount: 1200.00,
+    amount: 10000.00,
     date: subDays(new Date(), 5).toISOString(),
-    description: "Transfer to Savings",
+    description: "Transfer to Mom",
     status: "completed",
-    recipient: "Alex Morgan Savings",
+    recipient: "Mrs. Sharma",
     category: "transfer",
   },
 ];
